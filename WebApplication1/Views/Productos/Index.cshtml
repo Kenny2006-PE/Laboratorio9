@@ -1,0 +1,35 @@
+@model IEnumerable<WebApplication1.Models.ProductModel>
+
+@{
+    ViewBag.Title = "Productos";
+}
+
+<h2>Productos</h2>
+
+<p>
+    @Html.ActionLink("Crear Nuevo", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.nombre)</th>
+        <th>@Html.DisplayNameFor(model => model.precio)</th>
+        <th>@Html.DisplayNameFor(model => model.stock)</th>
+        <th>@Html.DisplayNameFor(model => model.categoria)</th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>@Html.DisplayFor(m => item.nombre)</td>
+        <td>@Html.DisplayFor(m => item.precio)</td>
+        <td>@Html.DisplayFor(m => item.stock)</td>
+        <td>@Html.DisplayFor(m => item.categoria)</td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.id }) |
+            @Html.ActionLink("Details", "Details", new { id = item.id }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.id })
+        </td>
+    </tr>
+}
+
+</table>
